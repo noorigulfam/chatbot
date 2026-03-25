@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodTrack AI - Never Miss a Delivery Again</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4cc9f0;
+      --warning: #f8961e;
+      --background: #f8f9fa;
+      --text: #212529;
+      --card-bg: #ffffff;
+      --shadow: 0 2px 15px rgba(0,0,0,0.1);
+      --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+    }
+
+    .dark-mode {
+      --primary: #4cc9f0;
+      --secondary: #4895ef;
+      --accent: #f72585;
+      --light: #212529;
+      --dark: #f8f9fa;
+      --background: #121212;
+      --text: #f8f9fa;
+      --card-bg: #1e1e1e;
+      --shadow: 0 2px 15px rgba(0,0,0,0.3);
+      --hero-gradient: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--background);
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: var(--card-bg);
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+
+    .auth-buttons .btn {
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-solid {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(30deg);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 10rem 5% 5rem;
+      background: var(--hero-gradient);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      flex: 1;
+      padding-right: 3rem;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      color: var(--text);
+      opacity: 0.8;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      animation: fadeInUp 1s ease 0.4s forwards;
+      opacity: 0;
+    }
+
+    .hero-buttons .btn {
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 15px rgba(248, 37, 133, 0.3);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(248, 37, 133, 0.4);
+    }
+
+    .hero-image {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      animation: fadeInRight 1s ease;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .tracker-box {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      margin-top: 3rem;
+      max-width: 900px;
+      animation: fadeInUp 1s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    .tracker-box h3 {
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    .tracker-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+      background-color: var(--light);
+      color: var(--dark);
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .track-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      align-self: flex-end;
+    }
+
+    .track-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    /* Delivery Status */
+    .delivery-status {
+      display: none;
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+      max-width: 900px;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-header h3 {
+      color: var(--primary);
+    }
+
+    .status-timeline {
+      height: 100px;
+      background: var(--light);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .timeline-steps {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .step-icon.active {
+      background: var(--success);
+      color: white;
+    }
+
+    .step-icon.current {
+      background: var(--primary);
+      color: white;
+      animation: pulse 2s infinite;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ddd;
+      z-index: 1;
+    }
+
+    .timeline-progress {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      height: 3px;
+      background: var(--primary);
+      z-index: 1;
+      transition: width 0.5s ease;
+    }
+
+    .delivery-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .detail-card {
+      background: var(--light);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .detail-card h4 {
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-card p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 6rem 5%;
+      background: var(--card-bg);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .section-header p {
+      color: var(--text);
+      opacity: 0.8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--light);
+      padding: 2rem;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: white;
+      font-size: 1.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: rotate(15deg) scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      color: var(--dark);
+      opacity: 0.8;
+    }
+
+    /* Why Choose Us Section */
+    .why-choose-us {
+      padding: 6rem 5%;
+      background: var(--light);
+    }
+
+    .benefits-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefit-card {
+      flex: 1 1 300px;
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .benefit-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .benefit-card h3 {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .benefit-card p {
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, var(--light) 0%, var(--background) 100%);
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+      position: relative;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      transform: scale(1.05);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover .step-number {
+      transform: rotate(360deg);
+      background: var(--accent);
+    }
+
+    .step:not(:last-child):after {
+      content: "";
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .step h3 {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .step p {
+      color: var(--text);
+      opacity: 0.8;
+      max-width: 250px;
+      margin: 0 auto;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 6rem 5%;
+      background: var(--card-bg);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .testimonial-card {
+      background: var(--light);
+      padding: 2rem;
+      border-radius: 15px;
+      position: relative;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .testimonial-card:before {
+      content: """;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 5rem;
+      color: rgba(67, 97, 238, 0.1);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-content {
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: 1rem;
+      border: 3px solid var(--primary);
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .author-info h4 {
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta:before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      animation: pulse 8s infinite linear;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.9;
+    }
+
+    .cta .btn {
+      padding: 1rem 2.5rem;
+      background: white;
+      color: var(--primary);
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta .btn:after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 200%;
+      height: 200%;
+      background: rgba(255,255,255,0.2);
+      transform: rotate(30deg);
+      transition: all 0.3s;
+    }
+
+    .cta .btn:hover:after {
+      left: 100%;
+    }
+
+    .cta .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 5rem 5% 2rem;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h3:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .footer-about p {
+      color: #adb5bd;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-auth-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .footer-auth-buttons .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #adb5bd;
+      font-size: 0.9rem;
+    }
+
+    /* Enhanced Chatbot Styles */
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chatbot-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 5px 25px rgba(67, 97, 238, 0.3);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+      border: 3px solid white;
+    }
+
+    .chatbot-icon:hover {
+      transform: scale(1.1);
+      background: var(--accent);
+      box-shadow: 0 8px 30px rgba(248, 37, 133, 0.4);
+    }
+
+    .chatbot-window {
+      position: absolute;
+      bottom: 90px;
+      right: 0;
+      width: 380px;
+      height: 550px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary);
+    }
+
+    .chatbot-window.active {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .chatbot-header {
+      padding: 1.2rem;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .close-chatbot {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .close-chatbot:hover {
+      transform: scale(1.2);
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 1.2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background-color: var(--background);
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .bot-message {
+      background: var(--light);
+      color: var(--dark);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .user-message {
+      background: var(--primary);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .chatbot-input-container {
+      display: flex;
+      padding: 1rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      background: var(--card-bg);
+    }
+
+    .chatbot-input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .chatbot-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    .send-chatbot-message {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .send-chatbot-message:hover {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    /* Special formatting for delivery messages */
+    .delivery-highlight {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+
+    .time-highlight {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .restaurant-name {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .delivery-time {
+      background: rgba(76, 201, 240, 0.1);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 0.3rem 0;
+      border-left: 3px solid var(--success);
+    }
+
+    /* Typing indicator animation */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .typing-indicator span {
+      animation: blink 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .hero-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content {
+        padding-right: 0;
+        margin-bottom: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .steps {
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .step:not(:last-child):after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        padding: 1rem 5%;
+      }
+      .nav-links {
+        margin: 1.5rem 0;
+      }
+      .hero {
+        padding-top: 8rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      .chatbot-window {
+        width: 300px;
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .tracker-form {
+        grid-template-columns: 1fr;
+      }
+      .chatbot-window {
+        width: 280px;
+        right: -20px;
+      }
+      .footer-auth-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <a href="#" class="logo">
+        <i class="fas fa-utensils"></i>
+        FoodTrack AI
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+
+      <div class="auth-buttons">
+        <a href="#" class="btn btn-outline">Login</a>
+        <a href="#" class="btn btn-solid">Sign Up</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Never Miss a Food Delivery Again</h1>
+        <p>Our smart tracking system monitors your food orders in real-time, predicts delivery times, and keeps you informed every step of the way.</p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-accent">Track Your Order</a>
+          <a href="#" class="btn btn-outline">How It Works</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Food delivery tracking">
+      </div>
+    </div>
+
+    <!-- Delivery Tracker Box -->
+    <div class="tracker-box">
+      <h3>Track Your Food Delivery</h3>
+      <form class="tracker-form" id="deliveryTrackerForm">
+        <div class="form-group">
+          <label for="orderNumber">Order Number</label>
+          <input type="text" id="orderNumber" placeholder="Enter your order number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="restaurant">Restaurant</label>
+          <input type="text" id="restaurant" placeholder="Restaurant name">
+        </div>
+
+        <button type="submit" class="track-btn">
+          <i class="fas fa-search"></i> Track Order
+        </button>
+      </form>
+    </div>
+
+    <!-- Delivery Status -->
+    <div class="delivery-status" id="deliveryStatus">
+      <div class="status-header">
+        <h3>Delivery Status</h3>
+        <span id="orderInfo"></span>
+      </div>
+
+      <div class="status-timeline">
+        <div class="timeline-line">
+            <div class="timeline-progress" style="width: 50%;"></div>
+            <div class="timeline-steps">
+              <div class="timeline-step">
+                <div class="step-icon active">
+                  <i class="fas fa-utensils"></i>
+                </div>
+                <div class="step-label">Order Placed</div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-icon active">
+                  <i class="fas fa-utensils"></i>
+                </div>
+                <div class="step-label">Preparing</div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-icon current">
+                  <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="step-label">On the Way</div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <div class="step-label">Delivered</div>
+              </div>
+            </div>
+          </div>
+    
+          <div class="delivery-details">
+            <div class="detail-card">
+              <h4>Order Number</h4>
+              <p id="orderNumberDisplay">#FD-123456</p>
+            </div>
+            <div class="detail-card">
+              <h4>Estimated Delivery</h4>
+              <p id="estimatedTime">25 min</p>
+            </div>
+            <div class="detail-card">
+              <h4>Delivery Person</h4>
+              <p id="deliveryPerson">Rajesh K.</p>
+            </div>
+            <div class="detail-card">
+              <h4>Contact</h4>
+              <p id="deliveryContact">+91 98765 43210</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <!-- Features Section -->
+      <section class="features">
+        <div class="section-header">
+          <h2>Why Choose FoodTrack AI?</h2>
+          <p>Our advanced tracking technology ensures you always know where your food is and when it will arrive.</p>
+        </div>
+    
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3>Real-Time Tracking</h3>
+            <p>See exactly where your delivery is on an interactive map with live updates.</p>
+          </div>
+    
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3>Accurate ETAs</h3>
+            <p>Our AI predicts delivery times with 95% accuracy based on traffic and other factors.</p>
+          </div>
+    
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <h3>Smart Notifications</h3>
+            <p>Get alerts when your food is being prepared, picked up, and nearing arrival.</p>
+          </div>
+    
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3>AI Assistance</h3>
+            <p>Our chatbot can answer questions about your order and provide updates instantly.</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- Why Choose Us Section -->
+      <section class="why-choose-us">
+        <div class="section-header">
+          <h2>Why You Should Choose Us</h2>
+          <p>We're revolutionizing food delivery tracking with cutting-edge technology and exceptional service.</p>
+        </div>
+    
+        <div class="benefits-container">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-stopwatch"></i>
+            </div>
+            <h3>Save Time</h3>
+            <p>No more wondering when your food will arrive - we'll tell you exactly when to expect it.</p>
+          </div>
+    
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-peace"></i>
+            </div>
+            <h3>Peace of Mind</h3>
+            <p>Know your food is on its way and track its progress in real-time.</p>
+          </div>
+    
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-hamburger"></i>
+            </div>
+            <h3>Hot Food</h3>
+            <p>Our accurate ETAs mean your food arrives hot and fresh every time.</p>
+          </div>
+    
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-city"></i>
+            </div>
+            <h3>Citywide Coverage</h3>
+            <p>We track deliveries from all major restaurants in your city.</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- How It Works -->
+      <section class="how-it-works">
+        <div class="section-header">
+          <h2>How FoodTrack AI Works</h2>
+          <p>Getting accurate delivery tracking has never been easier with our simple three-step process.</p>
+        </div>
+    
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Place Your Order</h3>
+            <p>Order from your favorite restaurant through our app or website.</p>
+          </div>
+    
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Track in Real-Time</h3>
+            <p>Watch as your food is prepared, picked up, and delivered to you.</p>
+          </div>
+    
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Enjoy Your Meal</h3>
+            <p>Receive notifications when your food is arriving so you're always ready.</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- Testimonials -->
+      <section class="testimonials">
+        <div class="section-header">
+          <h2>What Our Users Say</h2>
+          <p>Thousands of food lovers trust FoodTrack AI to keep them informed about their deliveries.</p>
+        </div>
+    
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              FoodTrack AI saved me from cold pizza! The accurate ETA let me know exactly when to meet the delivery person.
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah J.">
+              </div>
+              <div class="author-info">
+                <h4>Priya Sharma</h4>
+                <p>Food Enthusiast</p>
+              </div>
+            </div>
+          </div>
+    
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              As someone who orders food daily, I can't imagine life without FoodTrack AI. The real-time updates are a game-changer.
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael T.">
+              </div>
+              <div class="author-info">
+                <h4>Rahul Patel</h4>
+                <p>Frequent Orderer</p>
+              </div>
+            </div>
+          </div>
+    
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              The delivery predictions are incredibly accurate. I've recommended FoodTrack to all my friends and family.
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lisa M.">
+              </div>
+              <div class="author-info">
+                <h4>Neha Gupta</h4>
+                <p>Food Blogger</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <!-- CTA Section -->
+      <section class="cta">
+        <div class="cta-content">
+          <h2>Ready to Never Miss a Delivery Again?</h2>
+          <p>Join thousands of smart food lovers who always know when their meals will arrive.</p>
+          <a href="#" class="btn">Get Started Free</a>
+        </div>
+      </section>
+    
+      <!-- Footer -->
+      <footer>
+        <div class="footer-container">
+          <div class="footer-col footer-about">
+            <h3>FoodTrack AI</h3>
+            <p>Using artificial intelligence to help food lovers track their deliveries with precision.</p>
+            <div class="footer-auth-buttons">
+              <a href="#" class="btn btn-outline">Login</a>
+              <a href="#" class="btn btn-solid">Sign Up</a>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+    
+          <div class="footer-col">
+            <h3>Products</h3>
+            <ul>
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+              <li><a href="#">Integrations</a></li>
+            </ul>
+          </div>
+    
+          <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+    
+          <div class="footer-col">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+    
+        <div class="copyright">
+          <p>&copy; 2023 FoodTrack AI. All rights reserved.</p>
+        </div>
+      </footer>
+    
+      <!-- Enhanced Chatbot Container -->
+      <div class="chatbot-container">
+        <div class="chatbot-icon" id="chatbotIcon">
+          <i class="fas fa-robot"></i>
+        </div>
+    
+        <div class="chatbot-window" id="chatbotWindow">
+          <div class="chatbot-header">
+            <h3>FoodTrack Assistant</h3>
+            <button class="close-chatbot" id="closeChatbot">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+    
+          <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+              <p>Hello! 🍔 I'm your <strong>FoodTrack AI assistant</strong>. </p>
+              <p>I can help you:</p>
+              <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                <li>Track your food delivery 🚚</li>
+                <li>Check order status 📱</li>
+                <li>Estimate delivery times ⏱️</li>
+                <li>Answer food delivery questions ❓</li>
+              </ul>
+              <p>How can I help you today?</p>
+            </div>
+          </div>
+    
+          <div class="chatbot-input-container">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Ask about your delivery (e.g., 'Where is my order?')">
+            <button class="send-chatbot-message" id="sendChatbotMessage">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    
+      <!-- JavaScript -->
+      <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+    
+        const savedTheme = localStorage.getItem('theme') || 
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    
+        if (savedTheme === 'dark') {
+          body.classList.add('dark-mode');
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    
+        themeToggle.addEventListener('click', () => {
+          body.classList.toggle('dark-mode');
+          const isDark = body.classList.contains('dark-mode');
+          themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    
+        // Chatbot Implementation
+        const chatbotIcon = document.getElementById("chatbotIcon");
+        const chatbotWindow = document.getElementById("chatbotWindow");
+        const closeChatbot = document.getElementById("closeChatbot");
+        const chatbotInput = document.getElementById("chatbotInput");
+        const sendChatbotMessage = document.getElementById("sendChatbotMessage");
+        const chatbotMessages = document.getElementById("chatbotMessages");
+    
+        // Mock API responses for food delivery tracking
+        const mockResponses = {
+          "where is my order": "Your order from <span class='restaurant-name'>Burger King</span> is currently <span class='delivery-highlight'>on the way</span> with delivery partner Rajesh. Estimated delivery time is <span class='time-highlight'>15 minutes</span>.",
+          "status": "Your order #FD-123456 is being prepared at <span class='restaurant-name'>Pizza Hut</span>. Expected pickup in <span class='time-highlight'>10 minutes</span>.",
+          "delivery time": "Based on current traffic, your food from <span class='restaurant-name'>Dominos</span> should arrive in <span class='time-highlight'>25 minutes</span>.",
+          "contact driver": "Your delivery partner is Rahul (+91 98765 43210). He's currently <span class='delivery-highlight'>5 minutes away</span> with your order from <span class='restaurant-name'>KFC</span>.",
+          "default": "I can help you track your food delivery. Please provide your order number or ask about your delivery status."
+        };
+    
+        // Toggle chatbot window
+        chatbotIcon.addEventListener('click', () => {
+          chatbotWindow.classList.toggle('active');
+        });
+    
+        closeChatbot.addEventListener('click', () => {
+          chatbotWindow.classList.remove('active');
+        });
+    
+        // Send message function
+        function sendMessage() {
+          const message = chatbotInput.value.trim();
+          if (!message) return;
+    
+          // Add user message to UI
+          addMessage(message, 'user');
+          chatbotInput.value = "";
+    
+          // Show typing indicator
+          const typingIndicator = document.createElement('div');
+          typingIndicator.className = 'message bot-message typing-indicator';
+          typingIndicator.innerHTML = '<span>.</span><span>.</span><span>.</span>';
+          chatbotMessages.appendChild(typingIndicator);
+          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    
+          // Simulate API response delay
+          setTimeout(() => {
+            // Remove typing indicator
+            chatbotMessages.removeChild(typingIndicator);
+    
+            // Process message and get response
+            const lowerMessage = message.toLowerCase();
+            let response = mockResponses.default;
+    
+            if (lowerMessage.includes('where') || lowerMessage.includes('location')) {
+              response = mockResponses["where is my order"];
+            } else if (lowerMessage.includes('status')) {
+              response = mockResponses["status"];
+            } else if (lowerMessage.includes('time') || lowerMessage.includes('eta')) {
+              response = mockResponses["delivery time"];
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('driver')) {
+              response = mockResponses["contact driver"];
+            }
+    
+            // Add bot response to UI
+            addMessage(response, 'bot');
+          }, 1500);
+        }
+    
+        // Helper function to add messages to the chat UI
+        function addMessage(text, sender) {
+          const messageDiv = document.createElement('div');
+          messageDiv.className = `message ${sender}-message`;
+    
+          if (typeof text === 'string') {
+            messageDiv.innerHTML = text;
+          } else {
+            messageDiv.appendChild(text);
+          }
+    
+          chatbotMessages.appendChild(messageDiv);
+          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+    
+        // Event listeners for sending messages
+        sendChatbotMessage.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            sendMessage();
+          }
+        });
+    
+        // Delivery tracker form handler
+        document.getElementById('deliveryTrackerForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+    
+          const orderNumber = document.getElementById('orderNumber').value.trim();
+          const phoneNumber = document.getElementById('phoneNumber').value.trim();
+          const restaurant = document.getElementById('restaurant').value.trim();
+    
+          if (!orderNumber || !phoneNumber) {
+            alert('Please fill in all required fields');
+            return;
+          }
+    
+          const trackBtn = this.querySelector("button[type='submit']");
+          const originalBtnText = trackBtn.innerHTML;
+          trackBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Tracking...';
+          trackBtn.disabled = true;
+    
+          // Simulate API call delay
+          setTimeout(() => {
+            // Update the delivery status display
+            document.getElementById('orderInfo').textContent = `Order #${orderNumber}`;
+            document.getElementById('orderNumberDisplay').textContent = `#${orderNumber}`;
+            
+            if (restaurant) {
+              document.getElementById('orderInfo').textContent += ` from ${restaurant}`;
+            }
+    
+            // Randomize delivery details for demo
+            const deliveryTimes = ["15 min", "20 min", "25 min", "30 min", "35 min"];
+            const deliveryPeople = ["Rajesh K.", "Amit S.", "Priya M.", "Vikram P.", "Neha R."];
+            const deliveryContacts = ["+91 98765 43210", "+91 87654 32109", "+91 76543 21098", "+91 65432 10987", "+91 54321 09876"];
+            
+            document.getElementById('estimatedTime').textContent = deliveryTimes[Math.floor(Math.random() * deliveryTimes.length)];
+            document.getElementById('deliveryPerson').textContent = deliveryPeople[Math.floor(Math.random() * deliveryPeople.length)];
+            document.getElementById('deliveryContact').textContent = deliveryContacts[Math.floor(Math.random() * deliveryContacts.length)];
+    
+            // Show the delivery status section
+            document.getElementById('deliveryStatus').style.display = 'block';
+    
+            // Update progress bar animation
+            const timelineProgress = document.querySelector('.timeline-progress');
+            timelineProgress.style.width = '50%';
+    
+            // Reset button
+            trackBtn.innerHTML = originalBtnText;
+            trackBtn.disabled = false;
+    
+            // Show in chatbot
+            chatbotWindow.classList.add('active');
+            addMessage(`I found your order #${orderNumber}. It's currently <span class="delivery-highlight">on the way</span> and should arrive in <span class="time-highlight">${document.getElementById('estimatedTime').textContent}</span>.`, 'bot');
+          }, 2000);
+        });
+    
+        // Scroll animations
+        const animateOnScroll = () => {
+          const elements = document.querySelectorAll('.feature-card, .benefit-card, .testimonial-card, .step');
+          elements.forEach(element => {
+            const elementPosition = element.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.2;
+            if (elementPosition < screenPosition) {
+              element.style.opacity = '1';
+              element.style.transform = 'translateY(0)';
+            }
+          });
+        };
+    
+        // Initialize elements with animation properties
+        document.querySelectorAll('.feature-card, .benefit-card, .testimonial-card, .step').forEach(element => {
+          element.style.opacity = '0';
+          element.style.transform = 'translateY(20px)';
+          element.style.transition = 'all 0.5s ease';
+        });
+    
+        // Add scroll and load event listeners
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+      </script>
+    </body>
+    </html>
